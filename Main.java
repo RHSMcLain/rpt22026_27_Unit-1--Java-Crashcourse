@@ -1,17 +1,20 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {         
-        try (Scanner scanner = new Scanner (System.in)) {
+    public static void main(String[] args) {     
+       
+
+        try (Getter getter = new Getter()) {
             boolean shouldContinue = true;
             while(shouldContinue){
-                System.out.println("What would you like to do? (G)reet,  (C)onvert Temp, or (Q)uit: ");
-                String cmd = scanner.nextLine().toUpperCase();
+                // System.out.println("What would you like to do? (G)reet,  (C)onvert Temp, or (Q)uit: ");
+                // String cmd = scanner.nextLine().toUpperCase();
+                String cmd = getter.get("What would you like to do? (G)reet,  (C)onvert Temp, or (Q)uit: ").toUpperCase();
                 if (cmd.startsWith("G")){
-                    greet(scanner);
+                    greet(getter);
                 }
                 else if (cmd.startsWith("C")){
-                    convertTemp(scanner);
+                    convertTemp(getter);
                 }
                 else if (cmd.startsWith("Q")){
                     shouldContinue = false;
@@ -27,10 +30,11 @@ public class Main {
 
 
     }
-    static void greet(Scanner scanner){
-        System.out.println("What is your name? ");
-        // Scanner scanner = new Scanner(System.in);
-        String name = scanner.nextLine();
+    static void greet(Getter getter){
+        // System.out.println("What is your name? ");
+        // // Scanner scanner = new Scanner(System.in);
+        // String name = scanner.nextLine();
+        String name = getter.get("What is your name? ");
         // scanner.close();
         // Add Another else if for your name (or some other input) 
         // that prints out something different
@@ -44,13 +48,11 @@ public class Main {
             System.out.println("Hello " + name);
         }
     }
-    static void convertTemp(Scanner scanner){
+    static void convertTemp(Getter getter){
         //to create a variable, we: 
         // start wtih the type of data, then the name, then maybe set to a starting value
-        System.out.println("What is the temperature (celsius)? ");
-        String input = scanner.nextLine();
-        try{
-            int celsius = Integer.parseInt(input);
+       
+            int celsius = getter.getInt("What is the temperature (c)? ");
             //f =  c * 9/5 + 32
             double f = celsius * 9/5 + 32;
             double newC = (f-32) * 5/9;
@@ -58,9 +60,6 @@ public class Main {
             System.out.println("Nice Day for a shortcut!"); //use sysout as a shortcut for printings
             System.out.println(f);
             System.out.println(newC);
-        }
-        catch(Exception e){
-            System.out.println("That doesn't look like a number. Let's move on.");
-        }
+        
     }
 }
